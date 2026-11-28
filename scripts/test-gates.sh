@@ -144,6 +144,18 @@ printf 'import { AsyncPipe } from "@angular/common";\nimport { Component, input,
 printf '<p>{{ label$ | async }}</p>\n' > $F/components/c/c.html
 permitido "input(), output() y toObservable() en un componente" "pnpm exec eslint --max-warnings 0 $F/components/c/c.ts $F/components/c/c.html"
 
+pnpm -s gen feature zz-r > /dev/null 2>&1
+mkdir -p $W/features/zz-r/pages/a-mano
+printf 'export const x = 1;\n' > $W/features/zz-r/pages/a-mano/a-mano.ts
+caso "page sin ruta" "pnpm routes:check" "no está cargada con loadComponent"
+
+mkdir -p $W/features/zz-r/services
+printf 'export const x = 1;\n' > $W/features/zz-r/services/x.ts
+caso "feature sin loadChildren" "pnpm routes:check" "no está cargada con loadChildren"
+
+sed -i.bak '/@gen:routes/d' $W/app.routes.ts && rm -f $W/app.routes.ts.bak
+caso "marcador del generador borrado" "pnpm routes:check" "no tiene el marcador"
+
 sed -i.bak 's/No hay elementos/No hay registros/' scripts/gen/templates.mjs && rm -f scripts/gen/templates.mjs.bak
 caso "plantilla del generador cambia sin actualizar golden" "pnpm test:gen" "el contenido de .* cambió"
 
