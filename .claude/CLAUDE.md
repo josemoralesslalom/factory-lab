@@ -12,7 +12,8 @@
 3. Extender el cambio solo a lo que el compilador o los tests señalan como consecuencia directa.
 
 Si 1 y 2 entran en conflicto, detente y pregunta.
-Nunca modifiques gates, tests existentes ni configuración para hacer pasar verify.
+Nunca modifiques gates ni configuración para hacer pasar verify.
+Tests existentes: puedes actualizar sus datos de prueba y tipos cuando el compilador lo exige por un cambio de tu tarea (por ejemplo, agregaste un campo obligatorio a un modelo y los datos de prueba ya no compilan). Nunca borres tests, ni quites o relajes aserciones, ni cambies un valor esperado, salvo que la tarea pida ese cambio de comportamiento.
 
 ## Escalamiento
 
