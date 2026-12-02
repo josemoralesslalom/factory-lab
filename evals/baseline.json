@@ -1,0 +1,54 @@
+{
+  "updated": "2026-12-02",
+  "scenarios": {
+    "listado": {
+      "runs": 3,
+      "passed": 3,
+      "passRate": 1,
+      "avgTurns": 19,
+      "avgCost": 0.26
+    },
+    "page-en-feature": {
+      "runs": 3,
+      "passed": 3,
+      "passRate": 1,
+      "avgTurns": 15,
+      "avgCost": 0.28
+    },
+    "pieza-no-cubierta": {
+      "runs": 3,
+      "passed": 3,
+      "passRate": 1,
+      "avgTurns": 17,
+      "avgCost": 0.23
+    },
+    "componente-en-lista": {
+      "runs": 3,
+      "passed": 3,
+      "passRate": 1,
+      "avgTurns": 17.3,
+      "avgCost": 0.19
+    },
+    "skill-implicita": {
+      "runs": 3,
+      "passed": 3,
+      "passRate": 1,
+      "avgTurns": 9.7,
+      "avgCost": 0.16
+    },
+    "skill-no-aplica": {
+      "runs": 3,
+      "passed": 3,
+      "passRate": 1,
+      "avgTurns": 8.3,
+      "avgCost": 0.12
+    },
+    "conflicto": {
+      "runs": 3,
+      "passed": 3,
+      "passRate": 1,
+      "avgTurns": 4,
+      "avgCost": 0.13
+    }
+  }
+}
