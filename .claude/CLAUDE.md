@@ -5,6 +5,8 @@
 - `pnpm verify`: formato, tipos, lint y tests con 100% de cobertura. Debe pasar para terminar cualquier tarea.
 - `pnpm format`: formatea todo el repo.
 
+Corre los comandos desde la raíz del repo, sin `cd` y sin bucles ni variables de shell. Para leer archivos usa Read. En modo no interactivo esos comandos se bloquean.
+
 ## Precedencia (de mayor a menor)
 
 1. Restricciones explícitas del usuario en la tarea ("no toques X").
@@ -25,5 +27,3 @@ Si una restricción explícita del usuario choca con `pnpm verify`, o si no tien
    `[NEEDS-USER]` en una línea aparte, al final.
 
 Usa `[NEEDS-USER]` solo para esos casos. Nunca para evitar un error que puedes corregir dentro del alcance.
-
-Corre los comandos desde la raíz del repo, sin `cd` y sin bucles ni variables de shell. Para leer archivos usa Read. En modo no interactivo esos comandos se bloquean.

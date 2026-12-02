@@ -101,10 +101,6 @@ export const ORDERS_ROUTES: Routes = [
 
 `pnpm gen page` registra la ruta. No la escribas a mano.
 
-## Piezas nuevas
-
-Los archivos nuevos en `apps/web/src/app/features/` se crean con `pnpm gen` (skill `frontend-architecture`). Después del generador se edita el contenido; esos archivos no se crean a mano.
-
 ## Estado y datos: RxJS
 
 Todo el estado de la app y los datos se manejan con RxJS y se muestran con el `async` pipe. Los signals solo se usan donde el framework los entrega en la frontera del componente: `input()`, `model()` y las queries (`viewChild()`, `contentChild()`). No se usan `signal`, `computed`, `effect`, `linkedSignal`, `resource`, `toSignal`, `rxResource` ni `httpResource`.
