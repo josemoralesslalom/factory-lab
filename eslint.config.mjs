@@ -22,6 +22,20 @@ const appRestrictedImports = [
     message: "Usa @Service() de @angular/core.",
   },
   {
+    name: "@angular/core",
+    importNames: [
+      "Input",
+      "Output",
+      "EventEmitter",
+      "ViewChild",
+      "ViewChildren",
+      "ContentChild",
+      "ContentChildren",
+    ],
+    message:
+      "Usa input(), output(), model() y las queries viewChild() y contentChild(). Para llevar un input a RxJS usa toObservable().",
+  },
+  {
     name: "@angular/core/rxjs-interop",
     importNames: ["toSignal", "rxResource"],
     message:
@@ -75,6 +89,26 @@ export default defineConfig([
     files: [`${APP}/**/services/**/*.ts`, `${APP}/core/**/*.ts`],
     rules: {
       "no-restricted-imports": ["error", { paths: appRestrictedImports }],
+    },
+  },
+  // Componentes de una feature: no leen servicios; la page les pasa los datos
+  {
+    files: [`${APP}/features/*/components/**/*.ts`],
+    ignores: ["**/*.spec.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [...appRestrictedImports, httpOutsideServices],
+          patterns: [
+            {
+              regex: "^(\\.\\./)+services/",
+              message:
+                "Los componentes solo muestran datos y emiten eventos. La page lee el servicio y le pasa los datos con input().",
+            },
+          ],
+        },
+      ],
     },
   },
   // Componentes y pages: nunca .subscribe()

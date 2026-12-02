@@ -42,7 +42,7 @@ apps/web/src/app/
     ├── pages/<page>/           # Una carpeta por ruta
     ├── components/<nombre>/    # Componentes propios de la feature
     ├── services/               # Datos, HTTP, lógica de negocio
-    └── models/                 # Interfaces y tipos de la feature
+    └── models/                 # Interfaces, tipos y funciones puras de la feature
 ```
 
 Reglas:
@@ -51,7 +51,7 @@ Reglas:
 - `shared/` y `core/` **no importan nada de `features/`**.
 - `core/` lo registra `app.config.ts`. Las features no configuran infraestructura global.
 - Las pages orquestan componentes y leen servicios. No contienen lógica de negocio.
-- Los componentes solo muestran datos y emiten eventos. No llaman servicios de datos.
+- Los componentes solo muestran datos y emiten eventos. No importan servicios: la page lee el servicio y les pasa los datos con `input()`.
 - Toda lógica de negocio (cálculos, reglas, traducciones de estados) va en un servicio o en una función pura de `models/`, con su test.
 
 ## Nombres
@@ -195,11 +195,11 @@ export class OrdersApi {
 - Cuando un input alimenta un stream, se pasa a RxJS con `toObservable()`:
 
 ```ts
-readonly orderId = input.required<string>();
+readonly order = input.required<Order>();
 readonly closed = output();
 
-protected readonly customer$ = toObservable(this.orderId).pipe(
-  switchMap((id) => this.api.getCustomer(id)),
+protected readonly label$ = toObservable(this.order).pipe(
+  map((order) => `Pedido ${order.id}`),
 );
 ```
 
@@ -209,7 +209,7 @@ protected readonly customer$ = toObservable(this.orderId).pipe(
 
 ## Tests
 
-Cada servicio, page, componente y utilidad tiene su `.spec.ts` al lado. Umbrales: 100% en `services/`, 80% en `pages/` y `components/`.
+Cada servicio, page, componente, función de `models/` y utilidad tiene su `.spec.ts` al lado. Los umbrales de cobertura están en la sección de abajo.
 
 ```ts
 import { TestBed, type ComponentFixture } from "@angular/core/testing";
@@ -284,12 +284,17 @@ describe("OrdersList", () => {
 - Interactuar como un usuario: buscar botones por su texto, no por posición.
 - Los inputs se fijan en los tests con `fixture.componentRef.setInput("nombre", valor)`.
 
-## Lo que verifica el lint
+## Lo que verifica `pnpm verify`
 
-Estas reglas las aplica `pnpm verify`. Si el lint falla por una de ellas, se corrige el código; nunca se desactiva la regla (los comentarios `eslint-disable` no tienen efecto en este repo).
+Si `verify` falla por una de estas reglas, se corrige el código. Nunca se desactiva la regla: los comentarios `eslint-disable` no tienen efecto en este repo.
 
-- Signals de estado, `@Injectable`, `toSignal`, `rxResource`, `httpResource` y `CommonModule`: imports prohibidos.
-- `HttpClient`: solo en `services/` y `core/`.
-- `.subscribe()`: prohibido en `pages/`, `components/` y el shell.
-- Plantillas y estilos inline: prohibidos.
-- Fronteras: una feature no importa de otra; `shared/` y `core/` no importan de `features/`.
+- **Imports prohibidos:** `signal`, `computed`, `effect`, `linkedSignal`, `resource`, `toSignal`, `rxResource`, `httpResource`, `Injectable`, `CommonModule`, `Input`, `Output`, `EventEmitter`, `ViewChild`, `ViewChildren`, `ContentChild` y `ContentChildren`. El mensaje de error dice qué usar en su lugar.
+- **`HttpClient`:** solo en `services/` y `core/`.
+- **Componentes de una feature:** no importan de `services/`.
+- **`.subscribe()`:** prohibido en `pages/`, `components/` y el shell.
+- **Plantillas y estilos inline:** prohibidos.
+- **Angular:** control flow nativo, `inject()` en lugar del constructor, selectores con prefijo `app-` y accesibilidad en plantillas.
+- **Fronteras:** una feature no importa de otra; `shared/` y `core/` no importan de `features/`.
+- **Rutas (`pnpm routes:check`):** cada feature cargada con `loadChildren`, cada page con `loadComponent` e `import()` dinámico, y el marcador `// @gen:routes` en los archivos de rutas.
+- **Cobertura:** 100% en `services/`, `models/` y `shared/`; 80% en `pages/` y `components/`. La configuración está en `apps/web/vitest-base.config.mts`.
+- **Build:** budgets de tamaño del bundle y de estilos por componente.
