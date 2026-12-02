@@ -156,6 +156,10 @@ caso "feature sin loadChildren" "pnpm routes:check" "no está cargada con loadCh
 sed -i.bak '/@gen:routes/d' $W/app.routes.ts && rm -f $W/app.routes.ts.bak
 caso "marcador del generador borrado" "pnpm routes:check" "no tiene el marcador"
 
+pnpm -s gen feature zz-m > /dev/null 2>&1 && pnpm -s gen model zz-m item > /dev/null 2>&1
+printf '\nexport function vacio(id: string): boolean {\n  return id === "";\n}\n' >> $W/features/zz-m/models/item.ts
+caso "función en models sin test" "pnpm --filter web test:ci" "models/.* threshold"
+
 sed -i.bak 's/No hay elementos/No hay registros/' scripts/gen/templates.mjs && rm -f scripts/gen/templates.mjs.bak
 caso "plantilla del generador cambia sin actualizar golden" "pnpm test:gen" "el contenido de .* cambió"
 

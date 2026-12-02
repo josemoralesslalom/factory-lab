@@ -6,3 +6,6 @@ dist/
 .claude/hooks.log
 out-tsc/
 .angular/
+.DS_Store
+Thumbs.db
+desktop.ini
