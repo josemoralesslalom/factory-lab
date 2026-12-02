@@ -40,7 +40,8 @@
       "Edit(/apps/*/package.json)",
       "Edit(/apps/*/tsconfig*.json)",
       "Edit(/apps/*/vitest-base.config.mts)",
-      "Edit(/tsconfig.base.json)"
+      "Edit(/tsconfig.base.json)",
+      "Edit(/evals/**)"
     ]
   },
   "hooks": {
