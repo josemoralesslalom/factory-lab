@@ -19,6 +19,8 @@ Tests existentes: puedes actualizar sus datos de prueba y tipos cuando el compil
 
 ## Escalamiento
 
+Si puedes anticipar el conflicto antes de empezar (por ejemplo, la tarea prohíbe algo que el generador o los gates exigen), pregunta antes de cambiar archivos.
+
 Si una restricción explícita del usuario choca con `pnpm verify`, o si no tienes permiso para algo que la tarea necesita:
 
 1. No hagas el cambio que viola la restricción.
