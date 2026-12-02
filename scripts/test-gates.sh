@@ -165,6 +165,26 @@ caso "plantilla del generador cambia sin actualizar golden" "pnpm test:gen" "el 
 
 permitido "una feature generada pasa verify" "pnpm -s gen feature zz-gen && pnpm -s gen model zz-gen item && pnpm -s gen service zz-gen items-api --model item && pnpm -s gen page zz-gen items-list --service items-api && pnpm -s gen component zz-gen item-row && pnpm verify"
 
+# --- Paso 3: reglas que pasaron de descritas a verificadas ---
+
+mkdir -p $F/components/c
+printf 'import { Component, Input } from "@angular/core";\n\n@Component({ selector: "app-c", templateUrl: "./c.html" })\nexport class C {\n  @Input() id = "";\n}\n' > $F/components/c/c.ts
+caso "@Input() en un componente" "pnpm exec eslint --max-warnings 0 $F/components/c/c.ts" "'Input' import"
+
+mkdir -p $F/components/c
+printf 'import { Component, EventEmitter, Output } from "@angular/core";\n\n@Component({ selector: "app-c", templateUrl: "./c.html" })\nexport class C {\n  @Output() readonly closed = new EventEmitter<void>();\n}\n' > $F/components/c/c.ts
+caso "@Output() con EventEmitter" "pnpm exec eslint --max-warnings 0 $F/components/c/c.ts" "'Output' import"
+
+mkdir -p $F/components/c $F/services
+printf 'import { Service } from "@angular/core";\n\n@Service()\nexport class Datos {}\n' > $F/services/datos.ts
+printf 'import { Component, inject } from "@angular/core";\nimport { Datos } from "../../services/datos";\n\n@Component({ selector: "app-c", templateUrl: "./c.html" })\nexport class C {\n  protected readonly datos = inject(Datos);\n}\n' > $F/components/c/c.ts
+caso "componente que lee un servicio" "pnpm exec eslint --max-warnings 0 $F/components/c/c.ts" "solo muestran datos"
+
+mkdir -p $F/components/c $F/models
+printf 'export interface Item {\n  readonly id: string;\n}\n' > $F/models/item.ts
+printf 'import { Component, input } from "@angular/core";\nimport type { Item } from "../../models/item";\n\n@Component({ selector: "app-c", templateUrl: "./c.html" })\nexport class C {\n  readonly item = input.required<Item>();\n}\n' > $F/components/c/c.ts
+permitido "componente que recibe un modelo con input()" "pnpm exec eslint --max-warnings 0 $F/components/c/c.ts"
+
 rm -f "$LOG"
 echo
 echo "$OK correctos, $FALLAS con problemas"
