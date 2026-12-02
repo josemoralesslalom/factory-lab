@@ -32,9 +32,12 @@ function emptyApp() {
   return root;
 }
 
+// Archivos que crea el sistema operativo (Finder, Explorador) y no el generador.
+const OS_NOISE = new Set([".DS_Store", "Thumbs.db", "desktop.ini"]);
+
 function files(dir) {
   return readdirSync(dir, { recursive: true, withFileTypes: true })
-    .filter((d) => d.isFile())
+    .filter((d) => d.isFile() && !OS_NOISE.has(d.name))
     .map((d) => relative(dir, join(d.parentPath, d.name)))
     .sort();
 }
