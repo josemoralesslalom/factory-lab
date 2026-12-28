@@ -160,6 +160,10 @@ pnpm -s gen feature zz-m > /dev/null 2>&1 && pnpm -s gen model zz-m item > /dev/
 printf '\nexport function vacio(id: string): boolean {\n  return id === "";\n}\n' >> $W/features/zz-m/models/item.ts
 caso "función en models sin test" "pnpm --filter web test:ci" "models/.* threshold"
 
+mkdir -p $W/core/zz
+printf 'export function vacio(id: string): boolean {\n  return id === "";\n}\n' > $W/core/zz/util.ts
+caso "función en core sin test" "pnpm --filter web test:ci" "core/.* threshold"
+
 sed -i.bak 's/No hay elementos/No hay registros/' scripts/gen/templates.mjs && rm -f scripts/gen/templates.mjs.bak
 caso "plantilla del generador cambia sin actualizar golden" "pnpm test:gen" "el contenido de .* cambió"
 
