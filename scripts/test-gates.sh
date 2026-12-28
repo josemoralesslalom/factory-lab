@@ -141,7 +141,7 @@ permitido "HttpClient en un servicio" "pnpm exec eslint --max-warnings 0 $F/serv
 
 mkdir -p $F/pages/p $W/shared/zz
 printf 'export const util = 1;\n' > $W/shared/zz/util.ts
-printf 'import { util } from "../../../../shared/zz/util";\n\nexport const z = util;\n' > $F/pages/p/usa-shared.ts
+printf 'import { util } from "@shared/zz/util";\n\nexport const z = util;\n' > $F/pages/p/usa-shared.ts
 permitido "una feature importa de shared" "pnpm exec eslint --max-warnings 0 $F/pages/p/usa-shared.ts"
 
 mkdir -p $F/components/c
