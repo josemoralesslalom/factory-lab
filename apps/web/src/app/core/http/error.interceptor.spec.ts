@@ -9,7 +9,7 @@ import {
 } from "@angular/common/http/testing";
 import { TestBed } from "@angular/core/testing";
 import { lastValueFrom } from "rxjs";
-import { toViewState, type ViewState } from "../../shared/state/view-state";
+import { toViewState, type ViewState } from "@shared/state/view-state";
 import { errorInterceptor } from "./error.interceptor";
 
 const URL = "/api/orders";
