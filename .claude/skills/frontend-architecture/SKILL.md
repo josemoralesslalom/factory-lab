@@ -49,6 +49,7 @@ Reglas:
 
 - Una feature **no importa nada de otra feature**. Si dos features necesitan lo mismo, va en `shared/`.
 - `shared/` y `core/` **no importan nada de `features/`**.
+- Desde fuera de `shared/`, se importa con el alias `@shared/`: `@shared/state/view-state`. Dentro de `shared/` y dentro de una misma feature, los imports son relativos. Nunca uses `@shared/../` para llegar a otra carpeta.
 - `core/` lo registra `app.config.ts`. Las features no configuran infraestructura global.
 - El shell lee `loading$` y `errors$` de `core/` con `async`. No tiene lógica.
 - Las pages orquestan componentes y leen servicios. No contienen lógica de negocio.
@@ -117,7 +118,7 @@ Todo el estado de la app y los datos se manejan con RxJS y se muestran con el `a
 import { AsyncPipe } from "@angular/common";
 import { Component, inject } from "@angular/core";
 import { BehaviorSubject, switchMap } from "rxjs";
-import { toViewState } from "../../../../shared/state/view-state";
+import { toViewState } from "@shared/state/view-state";
 import { OrdersApi } from "../../services/orders-api";
 
 @Component({

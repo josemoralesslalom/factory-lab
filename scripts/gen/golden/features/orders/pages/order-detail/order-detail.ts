@@ -1,7 +1,7 @@
 import { AsyncPipe } from "@angular/common";
 import { Component, inject } from "@angular/core";
 import { BehaviorSubject, switchMap } from "rxjs";
-import { toViewState } from "../../../../shared/state/view-state";
+import { toViewState } from "@shared/state/view-state";
 import { OrdersApi } from "../../services/orders-api";
 
 @Component({

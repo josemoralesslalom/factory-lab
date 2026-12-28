@@ -118,6 +118,11 @@ printf 'export const modelo = 1;\n' > $F/models/modelo.ts
 printf 'import { modelo } from "../../features/zz-a/models/modelo";\n\nexport const y = modelo;\n' > $W/shared/zz/desde-shared.ts
 caso "shared importa de una feature" "pnpm exec eslint --max-warnings 0 $W/shared/zz/desde-shared.ts" "boundaries/dependencies"
 
+mkdir -p $W/shared/zz $F/models
+printf 'export const modelo = 1;\n' > $F/models/modelo.ts
+printf 'import { modelo } from "@shared/../features/zz-a/models/modelo";\n\nexport const y = modelo;\n' > $W/shared/zz/desde-shared.ts
+caso "shared importa de una feature con el alias" "pnpm exec eslint --max-warnings 0 $W/shared/zz/desde-shared.ts" "boundaries/dependencies"
+
 mkdir -p $F/pages/p
 printf 'import { Component } from "@angular/core";\n\n@Component({ selector: "app-inline", template: "<p>x</p>" })\nexport class Inline {}\n' > $F/pages/p/inline.ts
 caso "plantilla inline" "pnpm exec eslint --max-warnings 0 $F/pages/p/inline.ts" "component-max-inline-declarations"
@@ -183,6 +188,11 @@ mkdir -p $F/components/c $F/services
 printf 'import { Service } from "@angular/core";\n\n@Service()\nexport class Datos {}\n' > $F/services/datos.ts
 printf 'import { Component, inject } from "@angular/core";\nimport { Datos } from "../../services/datos";\n\n@Component({ selector: "app-c", templateUrl: "./c.html" })\nexport class C {\n  protected readonly datos = inject(Datos);\n}\n' > $F/components/c/c.ts
 caso "componente que lee un servicio" "pnpm exec eslint --max-warnings 0 $F/components/c/c.ts" "solo muestran datos"
+
+mkdir -p $F/components/c $F/services
+printf 'import { Service } from "@angular/core";\n\n@Service()\nexport class Datos {}\n' > $F/services/datos.ts
+printf 'import { Component, inject } from "@angular/core";\nimport { Datos } from "@shared/../features/zz-a/services/datos";\n\n@Component({ selector: "app-c", templateUrl: "./c.html" })\nexport class C {\n  protected readonly datos = inject(Datos);\n}\n' > $F/components/c/c.ts
+caso "componente que lee un servicio con el alias" "pnpm exec eslint --max-warnings 0 $F/components/c/c.ts" "solo muestran datos"
 
 mkdir -p $F/components/c $F/models
 printf 'export interface Item {\n  readonly id: string;\n}\n' > $F/models/item.ts

@@ -102,7 +102,7 @@ export default defineConfig([
           paths: [...appRestrictedImports, httpOutsideServices],
           patterns: [
             {
-              regex: "^(\\.\\./)+services/",
+              regex: "\\.\\./(.*/)?services/",
               message:
                 "Los componentes solo muestran datos y emiten eventos. La page lee el servicio y le pasa los datos con input().",
             },
