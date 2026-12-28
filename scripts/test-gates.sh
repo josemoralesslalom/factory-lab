@@ -199,6 +199,10 @@ printf 'export interface Item {\n  readonly id: string;\n}\n' > $F/models/item.t
 printf 'import { Component, input } from "@angular/core";\nimport type { Item } from "../../models/item";\n\n@Component({ selector: "app-c", templateUrl: "./c.html" })\nexport class C {\n  readonly item = input.required<Item>();\n}\n' > $F/components/c/c.ts
 permitido "componente que recibe un modelo con input()" "pnpm exec eslint --max-warnings 0 $F/components/c/c.ts"
 
+mkdir -p $F/pages/p
+printf 'import { toViewState } from "../../../../shared/state/view-state";\n\nexport const f = toViewState;\n' > $F/pages/p/relativo.ts
+caso "import relativo a shared" "pnpm exec eslint --max-warnings 0 $F/pages/p/relativo.ts" "Usa @shared"
+
 rm -f "$LOG"
 echo
 echo "$OK correctos, $FALLAS con problemas"

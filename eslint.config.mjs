@@ -54,6 +54,13 @@ const appRestrictedImports = [
   },
 ];
 
+const appRestrictedPatterns = [
+  {
+    regex: "^(\\.\\.?/)+shared/",
+    message: "Usa @shared/... en lugar de la ruta relativa.",
+  },
+];
+
 // Prohibido fuera de services/ y core/
 const httpOutsideServices = {
   name: "@angular/common/http",
@@ -80,7 +87,10 @@ export default defineConfig([
       "@typescript-eslint/switch-exhaustiveness-check": "error",
       "no-restricted-imports": [
         "error",
-        { paths: [...appRestrictedImports, httpOutsideServices] },
+        {
+          paths: [...appRestrictedImports, httpOutsideServices],
+          patterns: appRestrictedPatterns,
+        },
       ],
     },
   },
@@ -88,7 +98,10 @@ export default defineConfig([
   {
     files: [`${APP}/**/services/**/*.ts`, `${APP}/core/**/*.ts`],
     rules: {
-      "no-restricted-imports": ["error", { paths: appRestrictedImports }],
+      "no-restricted-imports": [
+        "error",
+        { paths: appRestrictedImports, patterns: appRestrictedPatterns },
+      ],
     },
   },
   // Componentes de una feature: no leen servicios; la page les pasa los datos
@@ -106,6 +119,7 @@ export default defineConfig([
               message:
                 "Los componentes solo muestran datos y emiten eventos. La page lee el servicio y le pasa los datos con input().",
             },
+            ...appRestrictedPatterns,
           ],
         },
       ],
