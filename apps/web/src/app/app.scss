@@ -1,0 +1,18 @@
+// Fija sobre la página para no mover el contenido al aparecer
+.loading {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1;
+  padding: 0.25rem;
+  background: #1d4ed8;
+  color: #fff;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.error {
+  padding: 1rem;
+  border: 1px solid #b91c1c;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
