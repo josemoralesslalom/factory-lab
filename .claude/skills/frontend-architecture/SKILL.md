@@ -30,7 +30,7 @@ pnpm gen component <feature> <componente>                           # components
 
 ```
 apps/web/src/app/
-├── app.ts, app.html            # Shell: solo el router-outlet
+├── app.ts, app.html            # Shell: router-outlet, barra de carga y aviso de error
 ├── app.config.ts               # Registra lo de core/ (interceptores, manejadores globales)
 ├── app.routes.ts               # Solo loadChildren, una entrada por feature
 ├── core/                       # Infraestructura global: http, errores, loading, telemetría
@@ -50,6 +50,7 @@ Reglas:
 - Una feature **no importa nada de otra feature**. Si dos features necesitan lo mismo, va en `shared/`.
 - `shared/` y `core/` **no importan nada de `features/`**.
 - `core/` lo registra `app.config.ts`. Las features no configuran infraestructura global.
+- El shell lee `loading$` y `errors$` de `core/` con `async`. No tiene lógica.
 - Las pages orquestan componentes y leen servicios. No contienen lógica de negocio.
 - Los componentes solo muestran datos y emiten eventos. No importan servicios: la page lee el servicio y les pasa los datos con `input()`.
 - Toda lógica de negocio (cálculos, reglas, traducciones de estados) va en un servicio o en una función pura de `models/`, con su test.
@@ -184,7 +185,6 @@ export class OrdersApi {
 
 - Usar `@Service()`. No usar `@Injectable`.
 - Para un servicio que no debe ser global: `@Service({ autoProvided: false })` y declararlo en los `providers` donde se use.
-- Solo los servicios importan `HttpClient`.
 - Los errores HTTP no se atrapan en el servicio para ocultarlos: se propagan para que `toViewState()` los convierta en estado de error. El registro y la normalización de errores HTTP los hace `core/`.
 
 ## Componentes y pages
@@ -296,5 +296,5 @@ Si `verify` falla por una de estas reglas, se corrige el código. Nunca se desac
 - **Angular:** control flow nativo, `inject()` en lugar del constructor, selectores con prefijo `app-` y accesibilidad en plantillas.
 - **Fronteras:** una feature no importa de otra; `shared/` y `core/` no importan de `features/`.
 - **Rutas (`pnpm routes:check`):** cada feature cargada con `loadChildren`, cada page con `loadComponent` e `import()` dinámico, y el marcador `// @gen:routes` en los archivos de rutas.
-- **Cobertura:** 100% en `services/`, `models/` y `shared/`; 80% en `pages/` y `components/`. La configuración está en `apps/web/vitest-base.config.mts`.
+- **Cobertura:** 100% en `services/`, `models/`, `shared/` y `core/`; 80% en `pages/` y `components/`. La configuración está en `apps/web/vitest-base.config.mts`.
 - **Build:** budgets de tamaño del bundle y de estilos por componente.

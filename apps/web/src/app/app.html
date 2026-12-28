@@ -1,3 +1,15 @@
+@if (loading$ | async) {
+  <div class="loading" role="status">Cargando…</div>
+}
+@if (errors$ | async; as error) {
+  <div class="error" role="alert">
+    <p>{{ error.message }}</p>
+    @if (error.requestId) {
+      <p>ID de solicitud: {{ error.requestId }}</p>
+    }
+    <button type="button" (click)="dismissError()">Cerrar</button>
+  </div>
+}
 <main>
   <router-outlet />
 </main>

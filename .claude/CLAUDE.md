@@ -2,7 +2,7 @@
 
 ## Comandos
 
-- `pnpm verify`: formato, tipos, lint y tests con 100% de cobertura. Debe pasar para terminar cualquier tarea.
+- `pnpm verify`: formato, tipos, lint, rutas, tests con cobertura y build. Debe pasar para terminar cualquier tarea.
 - `pnpm format`: formatea todo el repo.
 
 Corre los comandos desde la raíz del repo, sin `cd` y sin bucles ni variables de shell. Para leer archivos usa Read. En modo no interactivo esos comandos se bloquean.
